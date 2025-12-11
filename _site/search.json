@@ -1,0 +1,667 @@
+[
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "Comparison of Probabilistic Model",
+    "section": "",
+    "text": "Clustering → salah satu teknik mendasar dalam pembelajaran tanpa pengawasan (unsupervised learning). Tujuannya adalah untuk mengelompokkan objek atau data berdasarkan kesamaan di antara mereka, tanpa memerlukan label yang sudah ditentukan sebelumnya.\nMetode ini penting karena:\n\nMengungkap Pola Tersembunyi: Clustering mampu menemukan pola, struktur alami, dan hubungan yang bermakna di dalam data.\nAplikasi yang Luas: Teknik ini digunakan dalam berbagai aplikasi, mulai dari segmentasi pelanggan, deteksi anomali, hingga analisis perilaku sensor dalam sistem industri.\n\nMetodologi clustering utama mencakup berbagai pendekatan, seperti: algoritma berbasis partisi (Partitional), model hierarki (Hierarchical), pendekatan berbasis kepadatan (Density-Based), kerangka kerja probabilistik (Model-Based), representasi berbasis deep learning, dan teknik hibrida. Pemahaman terhadap lanskap algoritma yang luas ini penting untuk memilih metode yang paling tepat bagi tugas analisis data tertentu.\n\n\n\n\n\n\nNoteFokus Studi\n\n\n\nMateri ini memberikan gambaran umum yang komprehensif tentang Model Clustering. Namun, dalam penugasan ini, kita akan berfokus secara eksklusif pada kategori Partitional Methods yang terdiri dari: K-Means, K-Medoids, Fuzzy C-Means, dan Mini-Batch K-Means.",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "chapter4.html",
+    "href": "chapter4.html",
+    "title": "MiniBatch KMeans",
+    "section": "",
+    "text": "1 Definisi\n\n\n2 Rumus\n\n\n3 Cara Kerja\n\n\n4 Sumber Data\n\n\n5 Eksplorasi\n\n\n6 Pra-proses\n\n\n7 Teknik Reduksi\n\n\n8 Pemilihan Parameter\n\n\n9 Visualisasi\n\n\n10 Evaluasi & Perbandingan\n\n\n11 Kesimpulan",
+    "crumbs": [
+      "**MATERI**",
+      "4. MiniBatch KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#aturan-keputusan",
+    "href": "chapter4.html#aturan-keputusan",
+    "title": "Logistic Regression",
+    "section": "2.1 Aturan Keputusan",
+    "text": "2.1 Aturan Keputusan\nModel menetapkan prediksi kelas sebagai berikut:\n\\[\n[\n\\hat{y} =\n\\begin{cases}\n1, & \\text{jika } P(Y = 1 \\mid x) \\ge 0.5 \\\n0, & \\text{jika } P(Y = 1 \\mid x) &lt; 0.5\n\\end{cases}\n]\n\\]\n\nJika peluang hujan ≥ 50%, model memprediksi “hujan”. Jika kurang dari itu, “tidak hujan”.",
+    "crumbs": [
+      "**MATERI**",
+      "4. Logistic Regression"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#proses-pelatihan-model",
+    "href": "chapter4.html#proses-pelatihan-model",
+    "title": "Logistic Regression",
+    "section": "2.2 Proses Pelatihan Model",
+    "text": "2.2 Proses Pelatihan Model\nParameter ( \\(\\beta\\) ) dipelajari dengan cara memaksimalkan likelihood (probabilitas model sesuai dengan data). Umumnya hal ini dilakukan dengan meminimalkan negative log-likelihood berikut:\n\\[\nL(\\beta) = - \\sum_{i=1}^{n} \\left[ y_i \\log P(y_i \\mid x_i) + (1 - y_i) \\log (1 - P(y_i \\mid x_i)) \\right]\n\\]\nTujuan model adalah mencari nilai koefisien ( \\(\\beta\\) ) yang membuat prediksi probabilitas paling sesuai dengan pola data cuaca yang sebenarnya.\n\n\n\n\n\n\nNoteKarakteristik Logistik Regresi\n\n\n\n\nMenghasilkan batasan keputusan linier → decision boundary berupa garis lurus (atau hyperplane) di ruang fitur.\nKoefisien model yang dapat diinterpretasikan → setiap koefisien (β) bisa diubah jadi odds ratio (exp(β)) sehingga mudah dipahami dampaknya.\nDapat diperluas ke klasifikasi multikelas → menggunakan Regresi Softmax (Multinomial Logistic Regression) untuk lebih dari 2 kelas.",
+    "crumbs": [
+      "**MATERI**",
+      "4. Logistic Regression"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#interpretasi",
+    "href": "chapter4.html#interpretasi",
+    "title": "Logistic Regression",
+    "section": "5.1 Interpretasi",
+    "text": "5.1 Interpretasi\nBerikut interpretasi singkat dan jelas dari hasil Logistic Regression pada gambar tersebut:\n\nAccuracy keseluruhan: 82.84%\nModel benar menebak apakah hujan atau tidak hujan di 82.84% kasus (cukup baik untuk data cuaca).\nConfusion Matrix (dalam bentuk tabel):\n\nTrue Negative (TN): 5116 → benar prediksi “Tidak Hujan”\nFalse Positive (FP): 301 → salah prediksi “Hujan” padahal “Tidak Hujan”\nFalse Negative (FN): 910 → salah prediksi “Tidak Hujan” padahal “Hujan”\nTrue Positive (TP): 730 → benar prediksi “Hujan”\n\nPerforma per kelas:\n\nKelas “Tidak Hujan” → Precision tinggi (0.849) → kalau model bilang “Tidak Hujan”, kemungkinan besar benar. Tapi recall rendah (0.695) → banyak kasus “Tidak Hujan” yang tidak terdeteksi (salah diprediksi hujan).\nKelas “Hujan” → Recall tinggi (0.889) → model jarang melewatkan hari hujan (bagus kalau tujuannya tidak ketinggalan prediksi hujan). Tapi precision lebih rendah (0.708) → cukup banyak false alarm (prediksi hujan tapi sebenarnya tidak).\n\nMacro Average F1-score = 0.721\n\nRata-rata performa kedua kelas tanpa mempedulikan jumlah data → model lumayan, tapi tidak terlalu seimbang.\n\nWeighted Average F1-score = 0.813\n\nKarena data sedikit imbalance (lebih banyak hari Hujan = 1640 vs Tidak Hujan = 817), weighted average lebih tinggi dan mendekati accuracy.",
+    "crumbs": [
+      "**MATERI**",
+      "4. Logistic Regression"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#interpretasi-1",
+    "href": "chapter4.html#interpretasi-1",
+    "title": "Logistic Regression",
+    "section": "6.1 Interpretasi",
+    "text": "6.1 Interpretasi\nInterpretasi dari scatter plot MinTemp vs MaxTemp (setelah distandarisasi) ini:\n\nAda korelasi positif yang sangat kuat antara MinTemp dan MaxTemp\nSemakin tinggi suhu minimum, semakin tinggi pula suhu maksimum hari itu (bentuk cloud memanjang dari kiri bawah ke kanan atas).\nDecision boundary Logistic Regression pasti berupa garis lurus\nKarena Logistic Regression adalah model linier di ruang fitur, batas keputusannya adalah satu garis lurus (atau miring) yang memisahkan biru dan orange.\nPemisahan kedua kelas cukup baik tapi tidak sempurna\n\nHijau (“Tidak Hujan”) lebih banyak di kiri bawah (suhu rendah).\n\nToska (“Hujan”) lebih banyak di kanan atas (suhu tinggi).\nArtinya: hari yang lebih panas (baik min maupun max) cenderung lebih sering hujan.\n\nAda overlap yang cukup besar di tengah-tengah\nBanyak titik biru dan orange bercampur di area tengah (MinTemp scaled -1 sampai 1). Inilah penyebab accuracy “hanya” ~83% (lihat hasil sebelumnya). Model tidak bisa memisahkan 100% karena memang ada overlap alami.\nModel sudah menangkap pola utama\nGaris lurus yang optimal kemungkinan besar miring ke atas (slope positif), sesuai dengan tren data. Jadi walaupun sederhana, Logistic Regression sudah cukup efektif di sini karena pola utamanya memang mendekati linier.",
+    "crumbs": [
+      "**MATERI**",
+      "4. Logistic Regression"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#interpretasi",
+    "href": "chapter2.html#interpretasi",
+    "title": "Linear Discriminant Analysis (LDA)",
+    "section": "6.1 Interpretasi",
+    "text": "6.1 Interpretasi\nAccuracy : 0.8290 / 0.830\nArtinya:\nDari seluruh data uji, 82.9% prediksi model benar.\nAkurasi ini cukup baik, terutama untuk dataset dengan ketidakseimbangan kelas (kelas 0 jauh lebih banyak dibanding kelas 1).\n\nkelas 0 = tidak hujan besok\nPrecision 0.849 → dari seluruh prediksi Tidak Hujan, 84.9% benar.\nRecall 0.946 → dari seluruh data yang sebenarnya Tidak Hujan, 94.6% berhasil terdeteksi.\nF1-Score tinggi (0.895) → model sangat baik pada kelas mayoritas ini. Model sangat baik mendeteksi hari tanpa hujan.\n\nKelas 1 = Hujan Besok\nPrecision 0.712 → dari seluruh prediksi Hujan, 71.2% benar. (cukup bagus)\nRecall 0.444 → dari seluruh hari yang sebenarnya hujan, model hanya mendeteksi 44.4% (rendah)\nF1-Score 0.547 → kinerja sedang, karena recall rendah.\nModel masih kesulitan mendeteksi hari hujan, karena kelas ini jumlahnya lebih sedikit (kelas minoritas).\n\nMacro Average:\nMenghitung rata-rata tanpa mempertimbangkan jumlah data tiap kelas.\nRecall rendah (0.69) menunjukkan ketidakseimbangan kelas mempengaruhi deteksi hujan.\nMacro F1 = 0.72 → performa rata-rata model moderat.\n\nweighted average:\n\nMenghitung rata-rata dengan bobot sesuai jumlah data tiap kelas.\nDominasi kelas 0 (Tidak Hujan) membuat nilai weighted lebih tinggi.\nWeighted F1 = 0.81 → performa keseluruhan sangat baik.",
+    "crumbs": [
+      "**MATERI**",
+      "2. Linear Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#interpretasi-1",
+    "href": "chapter2.html#interpretasi-1",
+    "title": "Linear Discriminant Analysis (LDA)",
+    "section": "7.1 Interpretasi",
+    "text": "7.1 Interpretasi\nMakna Warna\n\nHijau = Tidak Hujan\nBiru = Hujan\n\nPola\n\nTitik biru (hujan) cenderung berada di sisi kiri bawah = suhu minimum rendah + suhu maksimum tidak terlalu tinggi.\nSebagian titik berada di sisi atas = Prediksi Tidak Hujan Tinggi",
+    "crumbs": [
+      "**MATERI**",
+      "2. Linear Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#rumus-umum-naive-bayes",
+    "href": "chapter1.html#rumus-umum-naive-bayes",
+    "title": "Naive Bayes",
+    "section": "3.1 Rumus Umum Naive Bayes",
+    "text": "3.1 Rumus Umum Naive Bayes\n\\[\n{P(y | x_1, x_2, \\dots, x_n) \\propto P(y) \\prod_{i=1}^{n} P(x_i | y)}\n\\]\n\n\\((P(y \\mid x_1, ..., x_n))\\) → Probabilitas prediksi yang kita cari. Contoh: peluang besok hujan berdasarkan fitur cuaca.\n\\((\\propto)\\) → “Sebanding”, tidak perlu hitung pembaginya. Fokus cuma bandingin skor kelas 1 vs 0.\n\\((P(y))\\) → Prior, yaitu seberapa sering kelas itu muncul di data.\n\\((\\prod P(x_i \\mid y))\\) → Perkalian semua probabilitas fitur. Contoh: probabilitas MinTemp × probabilitas Humidity × seterusnya.\n\\((P(x_i \\mid y))\\) → Probabilitas satu fitur kalau kelasnya y.\n\\((x_1, ..., x_n)\\) → Fitur-fitur yang digunakan model. Contoh: MinTemp, MaxTemp, Humidity, RainToday.\n\\((y)\\) → Kelas/label yang ingin diprediksi. Contoh: RainTomorrow (0 = tidak hujan, 1 = hujan) [2].",
+    "crumbs": [
+      "**MATERI**",
+      "1. Naive Bayes"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#kelas-yang-diprediksi",
+    "href": "chapter1.html#kelas-yang-diprediksi",
+    "title": "Naive Bayes",
+    "section": "3.2 Kelas Yang Diprediksi",
+    "text": "3.2 Kelas Yang Diprediksi\n\\[\n{\\hat{y} = \\arg\\max_y P(y) \\prod_{i=1}^{n} P(x_i | y)}\n\\]\n\n\n\n\n\n\n\n\nKomponen\nPenjelasan\nContoh Dataset\n\n\n\n\n\\(\\hat{y}\\)\nKelas prediksi (hasil akhir model).\n\\(\\hat{y} = 1\\) (besok hujan) atau 0 (tidak hujan).\n\n\n\\(\\arg\\max_y\\)\nMemilih kelas \\(y\\) yang menghasilkan nilai perkalian tertinggi.\nJika skor untuk \\(y=1\\) &gt; skor untuk \\(y=0\\), prediksi hujan besok.\n\n\n\\(P(y) \\prod P(x_i \\| y)\\)\nSkor probabilitas untuk setiap kelas.\nSkor(1) = \\(P(1) \\times P(\\text{Rainfall=0}\\|1) \\times \\dots\\); bandingkan dengan skor(0).\n\n\n\n\n\n\n\n\n\nNoteKarakteristik Naive Bayes\n\n\n\n\nGaussian Naive Bayes → Varian algoritma Naive Bayes yang menggunakan distribusi Gaussian (distribusi normal) dan variabel kontinu. Model ini digunakan untuk mencari rata-rata dan standar deviasi dari masing-masing kelas.\nMultinomial Niave Bayes → Varian ini berguna saat menggunakan data diskrit, seperti jumlah frekuensi, dan biasanya diterapkan dalam kasus penggunaan pemrosesan bahasa alami (natural language processing/NLP), seperti klasifikasi spam pada e-mail.\nBernouli Naive Bayes → Varian ini menggunakan variabel Boolean, yaitu variabel dengan dua nilai, seperti Benar dan Salah atau 1 dan 0 [3].",
+    "crumbs": [
+      "**MATERI**",
+      "1. Naive Bayes"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#interpretasi",
+    "href": "chapter1.html#interpretasi",
+    "title": "Naive Bayes",
+    "section": "6.1 Interpretasi",
+    "text": "6.1 Interpretasi\nAccuracy = 0.7934 (79.34%)\nModel Naive Bayes mampu memprediksi dengan benar sekitar 79% dari seluruh data uji. Ini menunjukkan performa yang cukup baik, terutama mengingat dataset cuaca biasanya memiliki distribusi kelas yang tidak seimbang.\n\nEvaluasi Per Kelas\nModel memprediksi dua kelas:\n\n0 = Tidak Hujan Besok\n1 = Hujan Besok\n\nKelas 0 (Tidak Hujan Besok)\n\n\n\nMetric\nNilai\n\n\n\n\nPrecision\n0.847\n\n\nRecall\n0.892\n\n\nF1-score\n0.869\n\n\nSupport\n5417\n\n\n\nInterpretasi:\n\nPrecision 0.847 → Dari seluruh prediksi Tidak Hujan, 84.7% benar.\nRecall 0.892 → Dari seluruh kejadian Tidak Hujan, model menangkap 89.2%.\nF1-score 0.869 → Performa keseluruhan sangat baik.\nSupport 5417 → Data kelas 0 lebih banyak dibanding kelas 1.\n\nModel sangat bagus mendeteksi kondisi “Tidak Hujan” Ini wajar karena jumlah datanya banyak (dominant class).\n\nKelas 1 (Hujan Besok)\n\n\n\nMetric\nNilai\n\n\n\n\nPrecision\n0.567\n\n\nRecall\n0.468\n\n\nF1-score\n0.513\n\n\nSupport\n1640\n\n\n\nInterpretasi:\n\nPrecision 0.567 → Ketika model memprediksi “Hujan”, hanya 56.7% yang benar.\nRecall 0.468 → Dari semua kejadian hujan, model hanya mendeteksi 46.8%.\nF1-score 0.513 → Performa cukup rendah.\n\nModel masih kesulitan mendeteksi hari yang benar-benar hujan. Ini biasa terjadi karena:\n\nData hujan jauh lebih sedikit (class imbalance).\nNaive Bayes sensitif terhadap distribusi fitur.\n\n\nMacro Average\n\n\n\nPrecision\nRecall\nF1-score\n\n\n\n\n0.707\n0.680\n0.691\n\n\n\nInterpretasi:\n\nMacro avg menghitung rata-rata tanpa melihat jumlah data masing-masing kelas.\nNilai sekitar 0.68–0.71, menunjukkan performa keseluruhan model moderat.\n\nIni juga menunjukkan bahwa kelas minoritas (hujan) menurunkan nilai rata-rata secara signifikan.\n\nWeighted Average\n\n\n\nPrecision\nRecall\nF1-score\n\n\n\n\n0.782\n0.793\n0.786\n\n\n\nInterpretasi:\n\nWeighted avg memberi bobot sesuai jumlah data tiap kelas.\nKarena kelas 0 mendominasi, nilai rata-rata jadi tinggi (≈ 0.78).\nIni menggambarkan bahwa model lebih baik di kelas dominan.\n\nWeighted average yang lebih tinggi dari macro menegaskan bahwa: Model “terlalu nyaman” memprediksi kelas mayoritas.\n\nSupport = 7057\nTotal data uji = 7057 sampel. Distribusi:\n\nTidak hujan: 5417 (76.7%)\nHujan: 1640 (23.2%)\n\nOutput ini memperlihatkan imbalance yang kuat, dan ini menjelaskan kenapa model lebih bagus di kelas 0 daripada kelas 1.\n\nKesimpulan Utama\n\nNaive Bayes cukup akurat (79%).\nModel cukup baik memprediksi hari yang tidak hujan.\nModel kurang baik memprediksi hari yang akan hujan: recall hanya 46%.\nDistribusi data yang tidak seimbang menyebabkan model condong ke kelas mayoritas.\nSecara keseluruhan, performa moderat → baik untuk baseline, tapi masih bisa ditingkatkan.",
+    "crumbs": [
+      "**MATERI**",
+      "1. Naive Bayes"
+    ]
+  },
+  {
+    "objectID": "chapter3.html",
+    "href": "chapter3.html",
+    "title": "Fuzzy C-Means",
+    "section": "",
+    "text": "Fuzzy C-Means (FCM) adalah algoritma partitional clustering yang memperbolehkan satu titik data memiliki keanggotaan parsial (fuzzy) ke beberapa cluster sekaligus. Berbeda dengan K-Means yang “keras” (satu titik hanya masuk satu cluster), FCM memberikan probabilitas keanggotaan (0–1) untuk setiap cluster. Sangat cocok untuk data nyata yang batas antar segmennya tidak tegas, seperti pelanggan grosir yang kadang belanja campur antara bahan segar dan kemasan.",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#rumus-qda-kelas-k",
+    "href": "chapter3.html#rumus-qda-kelas-k",
+    "title": "Quadratic Discriminant Analysis",
+    "section": "2.1 Rumus QDA Kelas \\(k\\)",
+    "text": "2.1 Rumus QDA Kelas \\(k\\)\nUntuk kelas k, probabilitas bersyarat [2].\n\\[\nP(x \\mid y = k) =\n\\frac{1}{(2\\pi)^{d/2} |\\Sigma_k|^{1/2}}\n\\exp\\left(\n-\\frac{1}{2} (x - \\mu_k)^T \\Sigma_k^{-1} (x - \\mu_k)\n\\right)\n\\]",
+    "crumbs": [
+      "**MATERI**",
+      "3. Quadratic Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#fungsi-keputusan-qda",
+    "href": "chapter3.html#fungsi-keputusan-qda",
+    "title": "Quadratic Discriminant Analysis",
+    "section": "2.2 Fungsi Keputusan QDA",
+    "text": "2.2 Fungsi Keputusan QDA\n\\[\n\\delta_k(x) =\n-\\frac{1}{2} \\log |\\Sigma_k|\n-\\frac{1}{2} (x - \\mu_k)^T \\Sigma_k^{-1} (x - \\mu_k)\n+ \\log P(y = k)\n\\]",
+    "crumbs": [
+      "**MATERI**",
+      "3. Quadratic Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#interpretasi",
+    "href": "chapter3.html#interpretasi",
+    "title": "Quadratic Discriminant Analysis",
+    "section": "5.1 Interpretasi",
+    "text": "5.1 Interpretasi\n\nModel QDA menghasilkan akurasi sekitar 81%, menunjukkan performa yang cukup baik dalam memprediksi cuaca.\nModel lebih akurat memprediksi “tidak hujan besok” dibandingkan “hujan besok”.\nHal ini disebabkan oleh ketidakseimbangan data, di mana kategori tidak hujan jauh lebih banyak sehingga lebih mudah dikenali oleh model.\nMeskipun akurasinya terlihat tinggi, keakuratan untuk mendeteksi hari yang benar-benar akan hujan masih terbatas.",
+    "crumbs": [
+      "**MATERI**",
+      "3. Quadratic Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#interpretasi-1",
+    "href": "chapter3.html#interpretasi-1",
+    "title": "Quadratic Discriminant Analysis",
+    "section": "6.1 Interpretasi",
+    "text": "6.1 Interpretasi\n\nVisualisasi menunjukkan bahwa titik data hujan dan tidak hujan banyak yang saling bercampur, terutama pada rentang suhu tertentu.\nBatas keputusan yang terbentuk cenderung membesar pada area tidak hujan, yang berarti model lebih yakin pada prediksi kategori tersebut.\nPola yang tumpang tindih menunjukkan bahwa variabel suhu belum mampu membedakan secara jelas antara kondisi hujan dan tidak hujan.",
+    "crumbs": [
+      "**MATERI**",
+      "3. Quadratic Discriminant Analyis"
+    ]
+  },
+  {
+    "objectID": "chapter5.html",
+    "href": "chapter5.html",
+    "title": "Perbandingan dan Evaluasi",
+    "section": "",
+    "text": "NotePerbandingan 4 Model\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nModel\nAccuracy\nPrecision (Hujan)\nRecall (Hujan)\nF1-Score (Hujan)\nMacro F1\n\n\n\n\nLinear Discriminant Analysis (LDA)\n0.8290\n0.712\n0.444\n0.547\n0.720\n\n\nLogistic Regression\n0.8284\n0.708\n0.445\n0.541\n0.721\n\n\nQuadratic Discriminant Analysis (QDA)\n0.8113\n0.649\n0.410\n0.502\n0.693\n\n\nNaive Bayes (Gaussian)\n0.7934\n0.567\n0.468\n~0.513\n0.691",
+    "crumbs": [
+      "**MATERI**",
+      "5. Perbandingan"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#interpretasi",
+    "href": "chapter5.html#interpretasi",
+    "title": "Perbandingan dan Evaluasi",
+    "section": "3.1 Interpretasi",
+    "text": "3.1 Interpretasi\nROC = Receiver Operating Characteristic Curve AUC = Area Under the Curve\n→ Jadi ROC AUC adalah luas di bawah kurva ROC (nilainya antara 0 sampai 1).\nBerdasarkan hasil evaluasi empat model probabilistik (Logistic Regression, LDA, QDA, dan Naive Bayes), dapat disimpulkan bahwa Logistic Regression menjadi model dengan performa keseluruhan terbaik untuk memprediksi variabel RainTomorrow pada dataset cuaca Australia.\n1. Logistic Regression – Model Terbaik Secara Umum\nLogistic Regression menunjukkan performa paling stabil dan unggul pada sebagian besar metrik penting:\n\nAccuracy tertinggi: 0.8284\nPrecision tertinggi: 0.7081\nF1-Score tertinggi: 0.5466\nROC-AUC tertinggi: 0.8116\n\nKombinasi metrik ini menunjukkan bahwa Logistic Regression tidak hanya akurat, tetapi juga mampu memberikan prediksi probabilitas yang baik dan konsisten. Meskipun recall-nya bukan yang tertinggi, performanya tetap paling seimbang dibanding model lainnya.\n\n2. Linear Discriminant Analysis (LDA) – Performa yang Sangat Dekat\nLDA berada tepat di bawah Logistic Regression dengan selisih yang sangat kecil.\n\nAccuracy: 0.8254 (hanya selisih 0.003 dari Logistic Regression)\nRecall: 0.4665 (salah satu yang tertinggi)\n\nLDA menjadi model yang paling sensitif untuk mendeteksi hari yang benar-benar hujan. Model ini cocok ketika tujuan utamanya adalah mengurangi risiko salah mendeteksi hujan (lebih baik “false alarm” daripada melewatkan hujan).\n\n3. Quadratic Discriminant Analysis (QDA) – Overfitting pada Dataset Ini\nMeskipun QDA secara teori lebih fleksibel karena batas keputusannya berbentuk kuadratik, hasilnya justru kurang optimal:\n\nAccuracy: 0.8113\nF1-Score: 0.5022\n\nQDA cenderung overfit karena kelas hujan memiliki jumlah sampel yang lebih sedikit, sehingga estimasi matriks kovarians terpisah menjadi kurang stabil.\n\n4. Naive Bayes – Performa Terendah\nNaive Bayes menjadi model dengan performa keseluruhan terlemah:\n\nAccuracy terendah: 0.7934\nPrecision paling rendah: 0.5673\nRecall tertinggi: 0.4677\n\nMeskipun recall-nya paling tinggi, model ini memiliki precision dan akurasi yang rendah karena asumsi independensi antar fitur tidak sesuai dengan karakteristik data cuaca yang cenderung saling berkorelasi.\n\n\nSecara keseluruhan, Logistic Regression dipilih sebagai model terbaik berdasarkan akurasi, F1-score, dan ROC-AUC yang paling tinggi. Hasil ini menunjukkan bahwa hubungan antara fitur cuaca dan peluang hujan bersifat cukup linear sehingga model linear seperti Logistic Regression sudah memadai tanpa memerlukan kompleksitas tambahan seperti QDA. Selain itu, Logistic Regression memberikan interpretasi probabilitas yang jelas dan stabil, membuatnya ideal untuk tugas prediksi RainTomorrow.",
+    "crumbs": [
+      "**MATERI**",
+      "5. Perbandingan"
+    ]
+  },
+  {
+    "objectID": "chapter1.html",
+    "href": "chapter1.html",
+    "title": "KMeans",
+    "section": "",
+    "text": "K-Means → algoritma partitional clustering yang membagi data menjadi k cluster dengan meminimalkan jarak total antara data point dan pusat cluster (centroid). Setiap cluster diwakili oleh rata-rata (mean) dari data point di dalamnya. Ini cocok untuk data numerik dan cluster berbentuk bulat.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter2.html",
+    "href": "chapter2.html",
+    "title": "K-Medoids",
+    "section": "",
+    "text": "K-Medoids adalah algoritma partitional clustering yang mirip K-Means, tetapi menggunakan titik data asli sebagai pusat cluster (medoid), bukan rata-rata (centroid). Ini membuatnya lebih tahan terhadap outlier dan noise.",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "intro.html#k-means-clustering",
+    "href": "intro.html#k-means-clustering",
+    "title": "Comparison of Probabilistic Model",
+    "section": "2.1 K-Means Clustering",
+    "text": "2.1 K-Means Clustering\nK-Means adalah algoritma clustering yang membagi \\(N\\) observasi menjadi \\(K\\) klaster. Algoritma ini berusaha meminimalkan jumlah kuadrat jarak titik data ke pusat klaster (centroid) mereka. K-Means sangat populer karena simpel dan efisien secara komputasi, serta bekerja paling baik ketika klaster memiliki bentuk yang kira-kira bulat (spherical).",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "intro.html#k-medoids-clustering",
+    "href": "intro.html#k-medoids-clustering",
+    "title": "Comparison of Probabilistic Model",
+    "section": "2.2 K-Medoids Clustering",
+    "text": "2.2 K-Medoids Clustering\nK-Medoids (menggunakan metode PAM) juga membagi data menjadi \\(K\\) klaster9. Perbedaan utamanya dengan K-Means adalah bahwa K-Medoids menggunakan titik data aktual sebagai pusat klaster, yang disebut medoid, alih-alih menggunakan rata-rata (centroid)10. Penggunaan medoid ini membuat K-Medoids lebih kuat (robust) terhadap outlier.",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "intro.html#fuzzy-c-means-fcm",
+    "href": "intro.html#fuzzy-c-means-fcm",
+    "title": "Comparison of Probabilistic Model",
+    "section": "2.3 Fuzzy C-Means (FCM)",
+    "text": "2.3 Fuzzy C-Means (FCM)\nFuzzy C-Means (FCM) adalah bentuk dari soft clustering. Berbeda dengan K-Means atau K-Medoids yang memberikan penugasan keras (satu titik hanya milik satu klaster), FCM memberikan derajat keanggotaan (probabilitas) kepada setiap titik data untuk setiap klaster. Pendekatan ini sangat berguna ketika dataset memiliki kelompok yang tumpang tindih atau batas klasternya tidak pasti.",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "intro.html#minibatch-k-means",
+    "href": "intro.html#minibatch-k-means",
+    "title": "Comparison of Probabilistic Model",
+    "section": "2.4 MiniBatch K-Means",
+    "text": "2.4 MiniBatch K-Means\nMiniBatch K-Means adalah varian dari K-Means yang dirancang untuk dataset yang sangat besar (large datasets). Dalam setiap iterasi, algoritma ini hanya menggunakan sebagian kecil (mini-batch) dari data untuk memperbarui pusat klaster. Hal ini menjadikannya lebih cepat dan lebih hemat memori dibandingkan K-Means klasik pada skala data yang besar.",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "intro.html#dataset",
+    "href": "intro.html#dataset",
+    "title": "Comparison of Probabilistic Model",
+    "section": "2.5 Dataset",
+    "text": "2.5 Dataset\nDataset yang digunakan dalam penelitian ini adalah Wholesale Customers Dataset yang berisi data pengeluaran tahunan 440 pelanggan distributor grosir di Portugal terhadap enam kategori produk, yaitu Fresh, Milk, Grocery, Frozen, Detergents_Paper, dan Delicassen. Dataset ini juga mencakup informasi Channel (Horeca atau Retail) serta Region geografis pelanggan [1].",
+    "crumbs": [
+      "**INTRODUCTION**"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#kelebihan",
+    "href": "chapter1.html#kelebihan",
+    "title": "KMeans",
+    "section": "4.1 Kelebihan",
+    "text": "4.1 Kelebihan\n\nSederhana dan mudah dipahami; cocok untuk pemula karena logikanya intuitif.\nCepat dan efisien; dapat digunakan untuk dataset besar karena waktu komputasinya rendah.\nSkalabel dan mudah dijalankan di komputer biasa.\nHasil mudah diinterpretasikan; centroid dapat dilihat sebagai “profil rata-rata” setiap cluster.\nBekerja sangat baik jika cluster berbentuk bulat (spherical), ukurannya mirip, dan tidak memiliki outlier ekstrem.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#kekurangan",
+    "href": "chapter1.html#kekurangan",
+    "title": "KMeans",
+    "section": "4.2 Kekurangan",
+    "text": "4.2 Kekurangan\n\nHarus menentukan jumlah cluster (\\(k\\)) di awal; jika salah pilih, hasil clustering bisa kurang baik.\nSensitif terhadap inisialisasi; centroid awal yang buruk dapat menghasilkan solusi yang tidak optimal.\nSensitif terhadap outlier; outlier dapat menarik centroid sehingga mengganggu pembentukan cluster.\nMengasumsikan cluster berbentuk bulat dan berukuran serupa; gagal jika bentuk cluster memanjang, tidak rata, atau tumpang tindih.\nTidak cocok untuk data kategorik; hanya bekerja baik untuk data numerik (data kategorik harus di-encode terlebih dahulu).\n\nSingkatnya, K-Means adalah pilihan yang baik ketika data bersih dan cluster diharapkan berbentuk bulat. Jika tidak, metode lain seperti K-Medoids dapat menjadi alternatif.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#struktur-data-tipe-variabel",
+    "href": "chapter1.html#struktur-data-tipe-variabel",
+    "title": "KMeans",
+    "section": "6.1 Struktur Data & Tipe Variabel",
+    "text": "6.1 Struktur Data & Tipe Variabel\n\n\nspc_tbl_ [440 × 8] (S3: spec_tbl_df/tbl_df/tbl/data.frame)\n $ Channel         : num [1:440] 2 2 2 1 2 2 2 2 1 2 ...\n $ Region          : num [1:440] 3 3 3 3 3 3 3 3 3 3 ...\n $ Fresh           : num [1:440] 12669 7057 6353 13265 22615 ...\n $ Milk            : num [1:440] 9656 9810 8808 1196 5410 ...\n $ Grocery         : num [1:440] 7561 9568 7684 4221 7198 ...\n $ Frozen          : num [1:440] 214 1762 2405 6404 3915 ...\n $ Detergents_Paper: num [1:440] 2674 3293 3516 507 1777 ...\n $ Delicassen      : num [1:440] 1338 1776 7844 1788 5185 ...\n - attr(*, \"spec\")=\n  .. cols(\n  ..   Channel = col_double(),\n  ..   Region = col_double(),\n  ..   Fresh = col_double(),\n  ..   Milk = col_double(),\n  ..   Grocery = col_double(),\n  ..   Frozen = col_double(),\n  ..   Detergents_Paper = col_double(),\n  ..   Delicassen = col_double()\n  .. )\n - attr(*, \"problems\")=&lt;externalptr&gt; \n\n\n\n\n\n\n\n\nNoteInterpretasi\n\n\n\n\nDataset memiliki 440 observasi (baris) dan 8 kolom.\nKolom Channel dan Region bertipe numerik tapi sebenarnya kategorik (Channel: 1=Horeca, 2=Retail; Region: 1=Lisbon, 2=Oporto, 3=Other).\nEnam kolom lainnya (Fresh, Milk, Grocery, Frozen, Detergents_Paper, Delicassen) adalah numerik murni yang menyatakan pengeluaran tahunan pelanggan dalam unit moneter.\n\n\n\nData sudah dalam format yang rapi . Karena tujuan clustering adalah mengelompokkan pelanggan berdasarkan pola pengeluaran produk, maka kolom Channel dan Region nantinya akan dihilangkan agar tidak mengganggu analisis numerik. Fokus utama adalah 6 variabel pengeluaran.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#cek-missing-value",
+    "href": "chapter1.html#cek-missing-value",
+    "title": "KMeans",
+    "section": "6.2 Cek Missing Value",
+    "text": "6.2 Cek Missing Value\n\n\nTotal missing value: 0 \n\n\n         Channel           Region            Fresh             Milk \n               0                0                0                0 \n         Grocery           Frozen Detergents_Paper       Delicassen \n               0                0                0                0 \n\n\n\n\n\n\n\n\nNote\n\n\n\nDataset sangat bersih dan lengkap. Tidak diperlukan imputasi apa pun. Ini memudahkan proses selanjutnya karena tidak ada data yang hilang yang bisa mengganggu perhitungan jarak dalam clustering.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#summary-statistik",
+    "href": "chapter1.html#summary-statistik",
+    "title": "KMeans",
+    "section": "6.3 Summary Statistik",
+    "text": "6.3 Summary Statistik\n\n\n    Channel          Region          Fresh             Milk      \n Min.   :1.000   Min.   :1.000   Min.   :     3   Min.   :   55  \n 1st Qu.:1.000   1st Qu.:2.000   1st Qu.:  3128   1st Qu.: 1533  \n Median :1.000   Median :3.000   Median :  8504   Median : 3627  \n Mean   :1.323   Mean   :2.543   Mean   : 12000   Mean   : 5796  \n 3rd Qu.:2.000   3rd Qu.:3.000   3rd Qu.: 16934   3rd Qu.: 7190  \n Max.   :2.000   Max.   :3.000   Max.   :112151   Max.   :73498  \n    Grocery          Frozen        Detergents_Paper    Delicassen     \n Min.   :    3   Min.   :   25.0   Min.   :    3.0   Min.   :    3.0  \n 1st Qu.: 2153   1st Qu.:  742.2   1st Qu.:  256.8   1st Qu.:  408.2  \n Median : 4756   Median : 1526.0   Median :  816.5   Median :  965.5  \n Mean   : 7951   Mean   : 3071.9   Mean   : 2881.5   Mean   : 1524.9  \n 3rd Qu.:10656   3rd Qu.: 3554.2   3rd Qu.: 3922.0   3rd Qu.: 1820.2  \n Max.   :92780   Max.   :60869.0   Max.   :40827.0   Max.   :47943.0  \n\n\n\n\n\n\n\n\nNoteInterpretasi\n\n\n\n\nPelanggan cenderung menghabiskan paling banyak untuk produk segar (Fresh), sedangkan Delicassen paling sedikit.\nPerbedaan skala antar kategori sangat besar (Fresh rata-rata 12.000 vs Delicassen 1.525).\nAda distribusi miring ke kanan (right-skewed): sebagian besar pelanggan belanja kecil-sedang, tapi ada sedikit pelanggan yang belanja sangat besar (outlier).\nKonsekuensi untuk clustering: Scaling wajib dilakukan agar variabel dengan nilai besar (seperti Fresh) tidak mendominasi perhitungan jarak di K-Means.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#boxplot-distribusi-pengeluaran",
+    "href": "chapter1.html#boxplot-distribusi-pengeluaran",
+    "title": "KMeans",
+    "section": "6.4 Boxplot Distribusi Pengeluaran",
+    "text": "6.4 Boxplot Distribusi Pengeluaran\n\n\n\n\n\n\nDari gambar boxplot tersebut, poin-poin sederhananya adalah:\n\nMayoritas pelanggan melakukan pembelian kecil. Box berada di bagian bawah grafik, artinya 50% pelanggan menghabiskan uang sedikit di semua kategori.\nAda sedikit pelanggan yang belanja sangat besar. Banyak titik outlier di atas menunjukkan ada pelanggan yang menghabiskan puluhan ribu sampai ratusan ribu.\nFresh memiliki pengeluaran paling tinggi, terlihat dari outlier yang mencapai lebih dari 100.000.\nMilk dan Grocery juga memiliki banyak outlier besar.\nDelicassen dan Detergents_Paper adalah kategori dengan pengeluaran paling rendah.\n\nSebagian besar pelanggan adalah pembeli kecil, tetapi ada beberapa pembeli besar yang membuat nilai pengeluaran naik drastis, terutama pada kategori Fresh, Milk, dan Grocery. Data terlihat miring ke kanan dan memiliki banyak outlier.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#data-cleaning",
+    "href": "chapter1.html#data-cleaning",
+    "title": "KMeans",
+    "section": "7.1 Data Cleaning",
+    "text": "7.1 Data Cleaning\n\n\nJumlah observasi setelah cleaning: 440 \n\n\nJumlah baris duplikat: 0",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#imputasi",
+    "href": "chapter1.html#imputasi",
+    "title": "KMeans",
+    "section": "7.2 Imputasi",
+    "text": "7.2 Imputasi\n\n\nTotal missing value: 0 \n\n\n         Channel           Region            Fresh             Milk \n               0                0                0                0 \n         Grocery           Frozen Detergents_Paper       Delicassen \n               0                0                0                0 \n\n\n\nImputasi: Tidak dilakukan.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#encoding",
+    "href": "chapter1.html#encoding",
+    "title": "KMeans",
+    "section": "7.3 Encoding",
+    "text": "7.3 Encoding\n\n\n\n\n\n\n\n\n\n\n\n\nWarning\n\n\n\nKolom Channel dan Region dihilangkan karena kategorik dan tidak digunakan untuk clustering pengeluaran.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#scalling",
+    "href": "chapter1.html#scalling",
+    "title": "KMeans",
+    "section": "7.4 Scalling",
+    "text": "7.4 Scalling\n\n\nSebelum Scaling (5 baris pertama):\n\n\n# A tibble: 5 × 6\n  Fresh  Milk Grocery Frozen Detergents_Paper Delicassen\n  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;\n1 12669  9656    7561    214             2674       1338\n2  7057  9810    9568   1762             3293       1776\n3  6353  8808    7684   2405             3516       7844\n4 13265  1196    4221   6404              507       1788\n5 22615  5410    7198   3915             1777       5185\n\n\n\nSesudah Scaling (5 baris pertama):\n\n\n        Fresh        Milk     Grocery     Frozen Detergents_Paper  Delicassen\n1  0.05287300  0.52297247 -0.04106815 -0.5886970      -0.04351919 -0.06626363\n2 -0.39085706  0.54383861  0.17012470 -0.2698290       0.08630859  0.08904969\n3 -0.44652098  0.40807319 -0.02812509 -0.1373793       0.13308016  2.24074190\n4  0.09999758 -0.62331041 -0.39253008  0.6863630      -0.49802132  0.09330484\n5  0.83928412 -0.05233688 -0.07926595  0.1736612      -0.23165413  1.29786952\n\n\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nStandard scaling (z-score) mengubah setiap variabel sehingga memiliki rata-rata 0 dan standar deviasi 1.\n\nSebelum scaling: Nilai asli bervariasi besar antar kolom (Fresh ribuan hingga puluhan ribu, Delicassen ratusan).\nSesudah scaling: Semua kolom berada pada skala yang sama (nilai berkisar sekitar -2 hingga + beberapa, tergantung outlier).",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#pemilihan-parameter",
+    "href": "chapter1.html#pemilihan-parameter",
+    "title": "KMeans",
+    "section": "9.1 Pemilihan Parameter",
+    "text": "9.1 Pemilihan Parameter\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\nElbow Method Plot menunjukkan penurunan Total Within Sum of Squares (WSS) yang cukup tajam hingga k=3, kemudian melambat secara bertahap. Titik “siku” terlihat di sekitar k=3 atau k=4, artinya penambahan cluster setelah itu memberikan manfaat yang semakin kecil.\n\n\n\n\n\n\n\n\n\n\n\nNilai k dengan silhouette tertinggi: 2 \n\n\nNilai silhouette maksimal: 0.5914656 \n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\nSilhouette Method Nilai silhouette tertinggi terjadi pada k=2 (0.591), cukup tinggi dan menandakan pemisahan cluster yang baik. Nilai turun tajam setelah k=2, lalu relatif stabil di kisaran 0.3–0.4.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#fitting",
+    "href": "chapter1.html#fitting",
+    "title": "KMeans",
+    "section": "9.2 Fitting",
+    "text": "9.2 Fitting\n\n\nUkuran cluster:\n\n\n\n  1   2   3 \n 44   3 393 \n\n\n\nCentroid (dalam skala scaled):\n\n\n         Fresh       Milk    Grocery      Frozen Detergents_Paper  Delicassen\n1 -0.306069120  1.8098555  2.2038591 -0.24975466        2.2309315  0.25139852\n2  3.840444845  3.2957757  0.9852919  7.20489292       -0.1527927  6.79967230\n3  0.004950908 -0.2277887 -0.2542638 -0.02703683       -0.2486071 -0.08005229\n\n\n\nTotal Within-Cluster Sum of Squares (inertia):\n\n\n[1] 1600.371\n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\nUkuran cluster menunjukkan bahwa hasil pembagian sangat tidak seimbang:\n\nCluster 3 berisi 393 observasi (mayoritas).\nCluster 1 berisi 44 observasi.\nCluster 2 hanya berisi 3 observasi.\n\nProfil centroid (dalam skala scaled):\n\nCluster 1 (44 pelanggan): Pengeluaran sangat tinggi pada Milk, Grocery, dan Detergents_Paper (nilai &gt; 2), kemungkinan pelanggan retail besar.\nCluster 2 (3 pelanggan): Nilai sangat tinggi di hampir semua kategori, terutama Frozen dan Delicassen; kemungkinan merupakan outlier atau pelanggan dengan pembelian sangat besar.\nCluster 3 (393 pelanggan): Nilai mendekati rata-rata (sekitar 0) pada semua kategori; menggambarkan pelanggan standar atau kecil-menengah.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter1.html#evaluasi",
+    "href": "chapter1.html#evaluasi",
+    "title": "KMeans",
+    "section": "9.3 Evaluasi",
+    "text": "9.3 Evaluasi\n\n\nRata-rata Silhouette Score: 0.5424012 \n\n\n  cluster size ave.sil.width\n1       1   44          0.20\n2       2    3         -0.08\n3       3  393          0.59\n\n\n\n\n\n\n\n\n\nDavies-Bouldin Index: 1.118248 \n\n\nTotal WSS (Inertia): 1600.371 \n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\nRata-rata Silhouette Score sebesar 0.542, yang dianggap cukup baik karena nilai di atas 0.5 menunjukkan struktur cluster yang cukup jelas.\n\nCluster 3 memiliki nilai 0.59, menunjukkan kompakt dan terpisah dengan baik.\nCluster 1 memiliki nilai 0.20, yang menunjukkan kualitas cluster lemah dan beberapa titik kurang yakin terhadap cluster-nya.\nCluster 2 memiliki nilai -0.08, nilai negatif menandakan bahwa titik-titik ini sebenarnya lebih dekat ke cluster lain sehingga cluster ini kurang bermakna.\n\nDavies-Bouldin Index sebesar 1.118. Nilai yang ideal adalah kurang dari 1, tetapi nilai 1.1 masih dianggap berada pada kualitas pemisahan cluster tingkat sedang.",
+    "crumbs": [
+      "**MATERI**",
+      "1. KMeans"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#struktur-data-tipe-variabel",
+    "href": "chapter2.html#struktur-data-tipe-variabel",
+    "title": "K-Medoids",
+    "section": "6.1 Struktur Data & Tipe Variabel",
+    "text": "6.1 Struktur Data & Tipe Variabel\n\n\nspc_tbl_ [440 × 8] (S3: spec_tbl_df/tbl_df/tbl/data.frame)\n $ Channel         : num [1:440] 2 2 2 1 2 2 2 2 1 2 ...\n $ Region          : num [1:440] 3 3 3 3 3 3 3 3 3 3 ...\n $ Fresh           : num [1:440] 12669 7057 6353 13265 22615 ...\n $ Milk            : num [1:440] 9656 9810 8808 1196 5410 ...\n $ Grocery         : num [1:440] 7561 9568 7684 4221 7198 ...\n $ Frozen          : num [1:440] 214 1762 2405 6404 3915 ...\n $ Detergents_Paper: num [1:440] 2674 3293 3516 507 1777 ...\n $ Delicassen      : num [1:440] 1338 1776 7844 1788 5185 ...\n - attr(*, \"spec\")=\n  .. cols(\n  ..   Channel = col_double(),\n  ..   Region = col_double(),\n  ..   Fresh = col_double(),\n  ..   Milk = col_double(),\n  ..   Grocery = col_double(),\n  ..   Frozen = col_double(),\n  ..   Detergents_Paper = col_double(),\n  ..   Delicassen = col_double()\n  .. )\n - attr(*, \"problems\")=&lt;externalptr&gt;",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#missing-value",
+    "href": "chapter2.html#missing-value",
+    "title": "K-Medoids",
+    "section": "6.2 Missing Value",
+    "text": "6.2 Missing Value",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#summary-statistik",
+    "href": "chapter2.html#summary-statistik",
+    "title": "K-Medoids",
+    "section": "6.3 Summary Statistik",
+    "text": "6.3 Summary Statistik\n\n\n    Channel          Region          Fresh             Milk      \n Min.   :1.000   Min.   :1.000   Min.   :     3   Min.   :   55  \n 1st Qu.:1.000   1st Qu.:2.000   1st Qu.:  3128   1st Qu.: 1533  \n Median :1.000   Median :3.000   Median :  8504   Median : 3627  \n Mean   :1.323   Mean   :2.543   Mean   : 12000   Mean   : 5796  \n 3rd Qu.:2.000   3rd Qu.:3.000   3rd Qu.: 16934   3rd Qu.: 7190  \n Max.   :2.000   Max.   :3.000   Max.   :112151   Max.   :73498  \n    Grocery          Frozen        Detergents_Paper    Delicassen     \n Min.   :    3   Min.   :   25.0   Min.   :    3.0   Min.   :    3.0  \n 1st Qu.: 2153   1st Qu.:  742.2   1st Qu.:  256.8   1st Qu.:  408.2  \n Median : 4756   Median : 1526.0   Median :  816.5   Median :  965.5  \n Mean   : 7951   Mean   : 3071.9   Mean   : 2881.5   Mean   : 1524.9  \n 3rd Qu.:10656   3rd Qu.: 3554.2   3rd Qu.: 3922.0   3rd Qu.: 1820.2  \n Max.   :92780   Max.   :60869.0   Max.   :40827.0   Max.   :47943.0",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#data-cleaning",
+    "href": "chapter2.html#data-cleaning",
+    "title": "K-Medoids",
+    "section": "7.1 Data Cleaning",
+    "text": "7.1 Data Cleaning",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#imputasi",
+    "href": "chapter2.html#imputasi",
+    "title": "K-Medoids",
+    "section": "7.2 Imputasi",
+    "text": "7.2 Imputasi\n\n\nTotal missing value: 0 \n\n\nImputasi: Tidak diperlukan.",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#scalling",
+    "href": "chapter2.html#scalling",
+    "title": "K-Medoids",
+    "section": "7.3 Scalling",
+    "text": "7.3 Scalling\n\n\nSebelum Scaling (5 baris pertama):\n\n\n# A tibble: 5 × 8\n  Channel Region Fresh  Milk Grocery Frozen Detergents_Paper Delicassen\n    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;\n1       2      3 12669  9656    7561    214             2674       1338\n2       2      3  7057  9810    9568   1762             3293       1776\n3       2      3  6353  8808    7684   2405             3516       7844\n4       1      3 13265  1196    4221   6404              507       1788\n5       2      3 22615  5410    7198   3915             1777       5185\n\n\n\nSesudah Scaling (5 baris pertama):\n\n\n  Channel Region   Fresh    Milk Grocery  Frozen Detergents_Paper Delicassen\n1  1.4470   0.59  0.0529  0.5230 -0.0411 -0.5887          -0.0435    -0.0663\n2  1.4470   0.59 -0.3909  0.5438  0.1701 -0.2698           0.0863     0.0890\n3  1.4470   0.59 -0.4465  0.4081 -0.0281 -0.1374           0.1331     2.2407\n4 -0.6895   0.59  0.1000 -0.6233 -0.3925  0.6864          -0.4980     0.0933\n5  1.4470   0.59  0.8393 -0.0523 -0.0793  0.1737          -0.2317     1.2979",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#pemilihan-parameter",
+    "href": "chapter2.html#pemilihan-parameter",
+    "title": "K-Medoids",
+    "section": "9.1 Pemilihan Parameter",
+    "text": "9.1 Pemilihan Parameter\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\n\nElbow Method: Penurunan total disimilaritas mulai melandai jelas di k = 3 (garis merah putus-putus).\n\nSilhouette Method: Nilai tertinggi juga di k = 3 (garis biru putus-putus).\n→ Keputusan k = 3 sangat kuat dan didukung dua metode sekaligus.",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#fitting",
+    "href": "chapter2.html#fitting",
+    "title": "K-Medoids",
+    "section": "9.2 Fitting",
+    "text": "9.2 Fitting\n\n\n        Channel     Region      Fresh       Milk    Grocery      Frozen\n[1,]  1.4470045  0.5899967 -0.6018107  0.6969473  0.3111304 -0.45810123\n[2,] -0.6895122  0.5899967 -0.1662246 -0.6551516 -0.5356403  0.01628702\n[3,] -0.6895122 -1.9930734 -0.2463206 -0.4563813 -0.6497076 -0.26673923\n     Detergents_Paper Delicassen\n[1,]        0.8067584 -0.1885995\n[2,]       -0.5536019 -0.2453349\n[3,]       -0.5141711 -0.3244100",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#evaluasi",
+    "href": "chapter2.html#evaluasi",
+    "title": "K-Medoids",
+    "section": "9.3 Evaluasi",
+    "text": "9.3 Evaluasi\n\n\n  cluster size ave.sil.width\n1       1  137          0.20\n2       2  231          0.35\n3       3   72          0.38\n\n\n\n\n\n\n\n\n\nRata-rata Silhouette Score : 0.3097 \n\n\nTotal Disimilaritas        : 1.66 \n\n\nDavies-Bouldin Index       : 1.1819 \n\n\n\n\n\n\n\n\nNote“Interpretasi\n\n\n\n\nKualitas clustering secara keseluruhan\nRata-rata Silhouette Score = 0.3097\n→ Masuk kategori wajar sampai cukup baik untuk data bisnis nyata (nilai &gt; 0.25 sudah acceptable, &gt; 0.5 jarang tercapai di data grosir).\nDetail per cluster dari Silhouette Plot\n\nCluster 2 (hijau, 231 pelanggan): rata-rata silhouette 0.35 → paling kompak dan paling bagus.\n\nCluster 3 (biru, 72 pelanggan): rata-rata silhouette 0.38 → sangat bagus, ukuran kecil tapi sangat solid.\n\nCluster 1 (merah, 137 pelanggan): rata-rata silhouette 0.20 → paling lemah, tapi masih di atas 0 (artinya masih masuk akal, tidak noise).\n\nMedoid (pusat cluster) adalah pelanggan nyata\nK-Medoids berhasil memilih 3 pelanggan asli sebagai pusat:\n\nCluster 1 → pelanggan dengan belanja Grocery & Detergents_Paper sangat tinggi (tipe supermarket besar/hotel).\n\nCluster 2 → pengeluaran rata-rata di semua kategori (tipe restoran/kafe menengah).\n\nCluster 3 → fokus tinggi di Fresh & Frozen, rendah di Grocery/Detergents (tipe restoran tradisional atau supplier bahan segar).",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#scatter-plot",
+    "href": "chapter2.html#scatter-plot",
+    "title": "K-Medoids",
+    "section": "10.1 Scatter Plot",
+    "text": "10.1 Scatter Plot",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#heatmap",
+    "href": "chapter2.html#heatmap",
+    "title": "K-Medoids",
+    "section": "10.2 Heatmap",
+    "text": "10.2 Heatmap",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#boxplot",
+    "href": "chapter2.html#boxplot",
+    "title": "K-Medoids",
+    "section": "10.3 Boxplot",
+    "text": "10.3 Boxplot",
+    "crumbs": [
+      "**MATERI**",
+      "2. KMedoids"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#kelebihan",
+    "href": "chapter3.html#kelebihan",
+    "title": "Fuzzy C-Means",
+    "section": "4.1 Kelebihan",
+    "text": "4.1 Kelebihan\n\nBisa menangani batas cluster yang tidak tegas → sangat realistis untuk data bisnis\n\nLebih tahan terhadap noise dan outlier dibanding K-Means\n\nMemberi insight tambahan: seberapa “murni” seorang pelanggan masuk satu segmen\n\nHasil membership bisa dipakai untuk strategi marketing bertarget (misal: pelanggan 70% segmen A, 30% segmen B)",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#keterbatasan",
+    "href": "chapter3.html#keterbatasan",
+    "title": "Fuzzy C-Means",
+    "section": "4.2 Keterbatasan",
+    "text": "4.2 Keterbatasan\n\nLebih lambat dari K-Means karena hitung ulang membership tiap iterasi\n\nHarus tetap tentukan jumlah cluster \\(c\\) di awal\n\nSensitif terhadap nilai \\(m\\) → salah pilih bisa bikin hasil terlalu kabur atau malah mirip hard clustering\n\nMembership degree kadang sulit dijelaskan ke orang non-teknis / manajemen",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#struktur-data-tipe-variabel",
+    "href": "chapter3.html#struktur-data-tipe-variabel",
+    "title": "Fuzzy C-Means",
+    "section": "6.1 Struktur Data & Tipe Variabel",
+    "text": "6.1 Struktur Data & Tipe Variabel\n\n\nspc_tbl_ [440 × 8] (S3: spec_tbl_df/tbl_df/tbl/data.frame)\n $ Channel         : num [1:440] 2 2 2 1 2 2 2 2 1 2 ...\n $ Region          : num [1:440] 3 3 3 3 3 3 3 3 3 3 ...\n $ Fresh           : num [1:440] 12669 7057 6353 13265 22615 ...\n $ Milk            : num [1:440] 9656 9810 8808 1196 5410 ...\n $ Grocery         : num [1:440] 7561 9568 7684 4221 7198 ...\n $ Frozen          : num [1:440] 214 1762 2405 6404 3915 ...\n $ Detergents_Paper: num [1:440] 2674 3293 3516 507 1777 ...\n $ Delicassen      : num [1:440] 1338 1776 7844 1788 5185 ...\n - attr(*, \"spec\")=\n  .. cols(\n  ..   Channel = col_double(),\n  ..   Region = col_double(),\n  ..   Fresh = col_double(),\n  ..   Milk = col_double(),\n  ..   Grocery = col_double(),\n  ..   Frozen = col_double(),\n  ..   Detergents_Paper = col_double(),\n  ..   Delicassen = col_double()\n  .. )\n - attr(*, \"problems\")=&lt;externalptr&gt;",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#missing-value",
+    "href": "chapter3.html#missing-value",
+    "title": "Fuzzy C-Means",
+    "section": "6.2 Missing Value",
+    "text": "6.2 Missing Value",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#summary-statistik",
+    "href": "chapter3.html#summary-statistik",
+    "title": "Fuzzy C-Means",
+    "section": "6.3 Summary Statistik",
+    "text": "6.3 Summary Statistik\n\n\n    Channel          Region          Fresh             Milk      \n Min.   :1.000   Min.   :1.000   Min.   :     3   Min.   :   55  \n 1st Qu.:1.000   1st Qu.:2.000   1st Qu.:  3128   1st Qu.: 1533  \n Median :1.000   Median :3.000   Median :  8504   Median : 3627  \n Mean   :1.323   Mean   :2.543   Mean   : 12000   Mean   : 5796  \n 3rd Qu.:2.000   3rd Qu.:3.000   3rd Qu.: 16934   3rd Qu.: 7190  \n Max.   :2.000   Max.   :3.000   Max.   :112151   Max.   :73498  \n    Grocery          Frozen        Detergents_Paper    Delicassen     \n Min.   :    3   Min.   :   25.0   Min.   :    3.0   Min.   :    3.0  \n 1st Qu.: 2153   1st Qu.:  742.2   1st Qu.:  256.8   1st Qu.:  408.2  \n Median : 4756   Median : 1526.0   Median :  816.5   Median :  965.5  \n Mean   : 7951   Mean   : 3071.9   Mean   : 2881.5   Mean   : 1524.9  \n 3rd Qu.:10656   3rd Qu.: 3554.2   3rd Qu.: 3922.0   3rd Qu.: 1820.2  \n Max.   :92780   Max.   :60869.0   Max.   :40827.0   Max.   :47943.0",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#data-cleaning",
+    "href": "chapter3.html#data-cleaning",
+    "title": "Fuzzy C-Means",
+    "section": "7.1 Data Cleaning",
+    "text": "7.1 Data Cleaning\n\n\nDimensi data setelah cleaning: 440 6 \n\n\n5 baris pertama:\n\n\n# A tibble: 5 × 6\n  Fresh  Milk Grocery Frozen Detergents_Paper Delicassen\n  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;\n1 12669  9656    7561    214             2674       1338\n2  7057  9810    9568   1762             3293       1776\n3  6353  8808    7684   2405             3516       7844\n4 13265  1196    4221   6404              507       1788\n5 22615  5410    7198   3915             1777       5185",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#imputasi",
+    "href": "chapter3.html#imputasi",
+    "title": "Fuzzy C-Means",
+    "section": "7.2 Imputasi",
+    "text": "7.2 Imputasi\n\n\nTotal missing value: 0",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#scalling",
+    "href": "chapter3.html#scalling",
+    "title": "Fuzzy C-Means",
+    "section": "7.3 Scalling",
+    "text": "7.3 Scalling\n\n\nSebelum scaling (5 baris pertama):\n\n\n# A tibble: 5 × 6\n  Fresh  Milk Grocery Frozen Detergents_Paper Delicassen\n  &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;\n1 12669  9656    7561    214             2674       1338\n2  7057  9810    9568   1762             3293       1776\n3  6353  8808    7684   2405             3516       7844\n4 13265  1196    4221   6404              507       1788\n5 22615  5410    7198   3915             1777       5185\n\n\n\nSesudah scaling (5 baris pertama):\n\n\n        Fresh        Milk     Grocery     Frozen Detergents_Paper  Delicassen\n1  0.05287300  0.52297247 -0.04106815 -0.5886970      -0.04351919 -0.06626363\n2 -0.39085706  0.54383861  0.17012470 -0.2698290       0.08630859  0.08904969\n3 -0.44652098  0.40807319 -0.02812509 -0.1373793       0.13308016  2.24074190\n4  0.09999758 -0.62331041 -0.39253008  0.6863630      -0.49802132  0.09330484\n5  0.83928412 -0.05233688 -0.07926595  0.1736612      -0.23165413  1.29786952",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#pemilihan-parameter",
+    "href": "chapter3.html#pemilihan-parameter",
+    "title": "Fuzzy C-Means",
+    "section": "9.1 Pemilihan Parameter",
+    "text": "9.1 Pemilihan Parameter",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#fitting",
+    "href": "chapter3.html#fitting",
+    "title": "Fuzzy C-Means",
+    "section": "9.2 Fitting",
+    "text": "9.2 Fitting",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#evaluasi",
+    "href": "chapter3.html#evaluasi",
+    "title": "Fuzzy C-Means",
+    "section": "9.3 Evaluasi",
+    "text": "9.3 Evaluasi",
+    "crumbs": [
+      "**MATERI**",
+      "3. Fuzzy C-Means"
+    ]
+  }
+]
